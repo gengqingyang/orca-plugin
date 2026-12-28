@@ -1,0 +1,88 @@
+@import '@xterm/xterm/css/xterm.css';
+
+:root {
+  --bg: var(--orca-background, #fcfcfd);
+  --fg: var(--orca-foreground, #23252b);
+  --sub: var(--orca-muted-foreground, #666971);
+  --line: var(--orca-border, #e0e1e5);
+  --hover: var(--orca-accent, #eceef1);
+  --mono: var(--orca-font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  color-scheme: light;
+}
+:root.dark {
+  --bg: var(--orca-background, #202126);
+  --fg: var(--orca-foreground, #f0f1f5);
+  --sub: var(--orca-muted-foreground, #a5a8af);
+  --line: var(--orca-border, #36383e);
+  --hover: var(--orca-accent, #34363c);
+  color-scheme: dark;
+}
+[hidden], #icons { display: none !important }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 12px/1.5 var(--orca-font-sans, -apple-system, BlinkMacSystemFont, 'PingFang SC', sans-serif);
+}
+html, body, main { height: 100%; overflow: hidden; box-sizing: border-box }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none }
+button, select {
+  color: inherit; background: transparent; border: 0; border-radius: 6px;
+  min-height: 26px; cursor: pointer; padding: 0 5px; font: inherit;
+}
+button { display: flex; align-items: center; justify-content: center; gap: 7px; flex: none }
+button:hover, select:hover { background: var(--hover); color: var(--fg) }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--orca-ring, #5784ce); outline-offset: -2px }
+#state { padding: 18px 14px; overflow-y: auto; overflow-wrap: anywhere }
+h1 { margin: 0; font-weight: 600; font-size: 14px }
+p { margin: 6px 0 18px; color: var(--sub) }
+#choices { display: grid; gap: 8px; grid-template-columns: minmax(0, 1fr) }
+#choices button, #retry { border: 1px solid var(--line); padding: 9px 10px; border-radius: 8px }
+#choices button { width: 100%; text-align: left }
+#choices span { flex: 1; min-width: 0; font-weight: 550 }
+#choices small { display: block; color: var(--sub); font: 11px/1.6 var(--mono); margin-top: 2px }
+#choices svg { color: var(--sub) }
+#retry { margin-top: 10px; padding: 5px 12px }
+#pane { display: flex; flex-direction: column }
+header, #confirm, #ended {
+  display: flex; align-items: center; gap: 4px; flex: none;
+  padding: 5px 8px 6px 11px; color: var(--sub);
+}
+header button, header select { border-radius: 4px }
+.workspace { flex: 1; min-width: 0; margin: 0 3px; line-height: 17px }
+#name, #dir { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#name { color: var(--fg); font-weight: 550 }
+#dir { direction: rtl; text-align: left; font: 10.5px/15px var(--mono); user-select: text }
+.selector { position: relative; display: flex; max-width: 39% }
+.selector svg { position: absolute; right: 4px; top: 6px; width: 13px; height: 13px; pointer-events: none }
+select { font: 11.5px var(--mono); appearance: none; max-width: 100%; padding-right: 20px; text-overflow: ellipsis }
+option { color: var(--fg); background: var(--bg) }
+#notice { padding: 3px 10px 6px; color: var(--sub); font-size: 11px }
+#confirm, #ended { flex-wrap: wrap }
+#confirm span, #ended span { flex: 1 }
+#stop { color: var(--orca-destructive, #cf4841) }
+.shell {
+  flex: 1; display: flex; min-height: 0;
+  /* The local iTerm2 face covers Powerline. Keep host fallbacks for CJK
+     and for installations without this particular monospaced face. */
+  font-family: 'Droid Sans Mono Dotted for Powerline', 'MesloLGS NF', 'Symbols Nerd Font Mono', var(--mono);
+  padding: 7px 0 0 9px;
+  overflow: hidden; cursor: text; background: var(--console);
+}
+#screen { flex: 1; min-height: 0; min-width: 0; overflow: hidden }
+#screen .xterm { height: 100% }
+#screen .xterm-viewport { background-color: var(--console) }
+@media (max-width: 277px) {
+  header { padding: 5px 4px 5px 8px; gap: 0 }
+  #projectIcon { display: none }
+  .workspace { margin-left: 0 }
+  .shell { padding: 5px 0 0 6px }
+}
+@media (max-width: 205px) {
+  .selector { max-width: 34% }
+  header button { padding: 0 3px }
+}
+@media (max-height: 240px) {
+  header, #confirm, #ended { padding-top: 2px; padding-bottom: 2px }
+  .shell { padding-top: 3px }
+}

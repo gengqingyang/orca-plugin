@@ -1,0 +1,23 @@
+{
+  "name": "workspace-zsh-dev",
+  "private": true,
+  "type": "module",
+  "version": "1.1.1",
+  "dependencies": {
+    "@xterm/addon-fit": "0.11.0",
+    "@xterm/xterm": "6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "esbuild": "0.27.4",
+    "playwright-core": "1.59.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "types": "/Applications/Orca.app/Contents/Resources/bin/orca plugin types . --json",
+    "typecheck": "tsc -p .",
+    "build": "node scripts/build.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.spec.mjs",
+    "verify": "npm run types && npm run typecheck && npm run build && node scripts/verify.mjs && node scripts/check-panel-sdk.mjs && npm test"
+  }
+}

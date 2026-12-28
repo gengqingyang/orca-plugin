@@ -1,0 +1,17 @@
+{
+  "manifestVersion": 2,
+  "id": "workspace-zsh",
+  "name": "工作区终端",
+  "version": "1.1.1",
+  "description": "在右侧栏使用本机登录式 zsh，加载个人配置。各工作区使用独立终端，配色取自 iTerm2。",
+  "engines": { "orca": ">=1.4.291" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "worker.mjs",
+  "contributes": {
+    "panels": [
+      { "id": "terminal", "title": "终端", "icon": "terminal", "entry": "index.html", "ui": "html", "whenHidden": "keep" }
+    ]
+  },
+  "capabilities": [{ "kind": "workspace:read" }]
+}

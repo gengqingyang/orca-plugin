@@ -1,0 +1,31 @@
+# Local IDE and assistant state
+.DS_Store
+._*
+.orca/
+.codegraph/
+.codex/
+.idea/
+.vscode/
+AGENTS.md
+
+# Private configuration and credentials
+.env
+.env.*
+.npmrc
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Dependencies, checks and local runs
+node_modules/
+.tmp/
+.cache/
+coverage/
+evidence/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+*.zsh_history
+.zsh_sessions/

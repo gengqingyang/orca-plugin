@@ -1,0 +1,10 @@
+{
+  "extends": "./.orca/types/tsconfig.json",
+  "compilerOptions": {
+    "resolveJsonModule": true,
+    "typeRoots": ["./.orca/types", "./node_modules/@types"],
+    "types": ["orca", "orca-frame", "orca-host", "orca-services", "orca-worker", "orca-testing", "node"],
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
+  "include": ["src/**/*", "tests/**/*.ts"]
+}
